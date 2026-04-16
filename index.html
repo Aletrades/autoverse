@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autoverse — Servicios digitales con IA para tu negocio</title>
+  <meta name="description" content="Autoverse ofrece servicios digitales con inteligencia artificial para negocios hispanos. Manejo de redes sociales, edicion de video con IA, diseno web, automatizacion inteligente y publicidad digital — todo por $300/mes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Pricing card glassmorphism */
+    .pricing-card {
+      background: rgba(124, 58, 237, 0.08);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(124, 58, 237, 0.15), inset 0 0 60px rgba(124, 58, 237, 0.05);
+    }
+    .pricing-card::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      bottom: -1px;
+      border-radius: 24px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.6), transparent 50%, rgba(124, 58, 237, 0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .pricing-price {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #7C3AED, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .pricing-period {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 1.5rem;
+    }
+    .pricing-description {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .pricing-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 2.5rem 0;
+      text-align: left;
+    }
+    .pricing-features li {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.8);
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(124, 58, 237, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .pricing-features li:last-child {
+      border-bottom: none;
+    }
+    .pricing-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pricing-check svg {
+      width: 12px;
+      height: 12px;
+      stroke: #7C3AED;
+      stroke-width: 3;
+      fill: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-brand">AUTOVERSE</div>
+    <div class="loader-bar-track"><div id="loader-bar"></div></div>
+    <div id="loader-percent">0%</div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <nav>
+      <a href="#" class="nav-logo">AUTOVERSE</a>
+      <div class="nav-links">
+        <a href="#tools">Servicios</a>
+        <a href="#process">Proceso</a>
+        <a href="#results">Resultados</a>
+        <a href="#contact" class="nav-cta">Empezar</a>
+      </div>
+      <button class="mobile-menu-btn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-grid-overlay"></div>
+
+    <!-- Saturn -->
+    <div class="planet" id="planet">
+      <div class="planet-inner" id="planetInner">
+        <div class="planet-glow"></div>
+        <div class="planet-body"><div class="planet-shine"></div><div class="planet-bands"></div></div>
+        <div class="planet-ring"></div>
+        <div class="planet-ring ring-outer"></div>
+        <div class="planet-ring ring-inner"></div>
+      </div>
+    </div>
+
+    <!-- Floating orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="hero-content">
+      <span class="hero-label">Servicios digitales con inteligencia artificial</span>
+      <h1 class="hero-heading">
+        <span class="word">Tu</span>
+        <span class="word">Negocio</span>
+        <span class="word">en</span>
+        <span class="word accent-word">Piloto</span>
+        <span class="word accent-word">Automático</span>
+      </h1>
+      <p class="hero-tagline">Llevamos tu negocio al siguiente nivel con manejo de redes sociales, diseño web, publicidad digital y automatización inteligente — todo potenciado por IA.</p>
+      <div class="hero-ctas">
+        <a href="#tools" class="btn btn-primary">Ver Servicios</a>
+        <a href="#contact" class="btn btn-outline">Comenzar Ahora</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Desplazar</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SERVICE 1: REDES SOCIALES ═══════════════ -->
+  <section id="tools" class="tool-page tool-dark" data-animate="slide-right">
+    <div class="tool-bg-number">01</div>
+    <div class="tool-accent-line line-blue"></div>
+    <div class="tool-content">
+      <div class="tool-text">
+        <span class="label label-blue">Redes Sociales</span>
+        <h2 class="heading-lg">Tu Marca,<br>Siempre <span class="text-blue">Presente</span></h2>
+        <p class="body-text">Nos encargamos de manejar tu Instagram, Facebook y TikTok por completo. Creamos el calendario de contenido, publicamos posts, stories e interactuamos con tu audiencia — para que tú te enfoques en tu negocio.</p>
+        <ul class="tool-features">
+          <li><span class="check-icon check-blue"></span>Calendario de contenido y publicaciones diarias</li>
+          <li><span class="check-icon check-blue"></span>Stories, reels y engagement con seguidores</li>
+          <li><span class="check-icon check-blue"></span>Reportes mensuales de crecimiento</li>
+        </ul>
+      </div>
+      <div class="tool-visual">
+        <div class="tool-icon-box icon-blue-glow">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <path d="M8 10h.01M12 10h.01M16 10h.01M8 14h8"/>
+          </svg>
+          <div class="icon-pulse"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SERVICE 2: VIDEO CON IA ═══════════════ -->
+  <section class="tool-page tool-light" data-animate="slide-left">
+    <div class="tool-bg-number light-num">02</div>
+    <div class="tool-accent-line line-violet"></div>
+    <div class="tool-content reverse">
+      <div class="tool-text">
+        <span class="label label-violet">Video con IA</span>
+        <h2 class="heading-lg">Videos Profesionales<br>con <span class="text-violet">Inteligencia Artificial</span></h2>
+        <p class="body-text">Creamos videos cortos profesionales para tus redes sociales usando inteligencia artificial. Reels, TikToks, promos — todo editado y optimizado para generar máximo engagement y atraer clientes.</p>
+        <ul class="tool-features">
+          <li><span class="check-icon check-violet"></span>Reels y TikToks editados profesionalmente</li>
+          <li><span class="check-icon check-violet"></span>Efectos, subtítulos y música trending</li>
+          <li><span class="check-icon check-violet"></span>Optimizados para viralidad y alcance</li>
+        </ul>
+      </div>
+      <div class="tool-visual">
+        <div class="tool-icon-box icon-violet-glow">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <polygon points="23 7 16 12 23 17 23 7"/>
+            <rect x="1" y="5" width="15" height="14" rx="2"/>
+          </svg>
+          <div class="icon-pulse"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SERVICE 3: DISEÑO WEB ═══════════════ -->
+  <section class="tool-page tool-dark" data-animate="slide-right">
+    <div class="tool-bg-number">03</div>
+    <div class="tool-accent-line line-emerald"></div>
+    <div class="tool-content">
+      <div class="tool-text">
+        <span class="label label-emerald">Diseño Web</span>
+        <h2 class="heading-lg">Tu Página Web<br><span class="text-emerald">Profesional</span></h2>
+        <p class="body-text">Diseñamos páginas web modernas, rápidas y optimizadas para móviles que convierten visitantes en clientes. Tu negocio merece una presencia digital profesional que genere confianza y ventas.</p>
+        <ul class="tool-features">
+          <li><span class="check-icon check-emerald"></span>Diseño moderno optimizado para móviles</li>
+          <li><span class="check-icon check-emerald"></span>Rápida, segura y fácil de encontrar en Google</li>
+          <li><span class="check-icon check-emerald"></span>Formularios de contacto y reservas integrados</li>
+        </ul>
+      </div>
+      <div class="tool-visual">
+        <div class="tool-icon-box icon-emerald-glow">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+            <line x1="2" y1="9" x2="22" y2="9"/>
+          </svg>
+          <div class="icon-pulse"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SERVICE 4: AUTOMATIZACIÓN ═══════════════ -->
+  <section class="tool-page tool-light" data-animate="slide-left">
+    <div class="tool-bg-number light-num">04</div>
+    <div class="tool-accent-line line-amber"></div>
+    <div class="tool-content reverse">
+      <div class="tool-text">
+        <span class="label label-amber">Automatización Inteligente</span>
+        <h2 class="heading-lg">Todo en <span class="text-amber">Piloto</span><br>Automático</h2>
+        <p class="body-text">Automatizamos las tareas repetitivas de tu negocio: reservas de citas, seguimiento de clientes, manejo de leads, notificaciones y más — todo funcionando las 24 horas sin que tengas que hacer nada.</p>
+        <ul class="tool-features">
+          <li><span class="check-icon check-amber"></span>Reservas y citas automáticas</li>
+          <li><span class="check-icon check-amber"></span>Seguimiento inteligente de clientes</li>
+          <li><span class="check-icon check-amber"></span>Notificaciones y recordatorios automáticos</li>
+        </ul>
+      </div>
+      <div class="tool-visual">
+        <div class="tool-icon-box icon-amber-glow">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+          <div class="icon-pulse"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SERVICE 5: PUBLICIDAD DIGITAL ═══════════════ -->
+  <section class="tool-page tool-dark" data-animate="slide-right">
+    <div class="tool-bg-number">05</div>
+    <div class="tool-accent-line line-rose"></div>
+    <div class="tool-content">
+      <div class="tool-text">
+        <span class="label label-rose">Publicidad Digital</span>
+        <h2 class="heading-lg">Clientes Nuevos<br>a Tu <span class="text-rose">Puerta</span></h2>
+        <p class="body-text">Creamos y manejamos campañas de anuncios en Facebook e Instagram diseñadas para traer clientes a tu negocio. Campañas segmentadas, optimización semanal y total transparencia en los resultados.</p>
+        <ul class="tool-features">
+          <li><span class="check-icon check-rose"></span>Campañas segmentadas por zona y audiencia</li>
+          <li><span class="check-icon check-rose"></span>Optimización semanal y pruebas A/B</li>
+          <li><span class="check-icon check-rose"></span>Reportes claros con resultados reales</li>
+        </ul>
+      </div>
+      <div class="tool-visual">
+        <div class="tool-icon-box icon-rose-glow">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+          </svg>
+          <div class="icon-pulse"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ MARQUEE ═══════════════ -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-text">
+        REDES SOCIALES &nbsp;&middot;&nbsp; VIDEO CON IA &nbsp;&middot;&nbsp; DISEÑO WEB &nbsp;&middot;&nbsp; AUTOMATIZACIÓN &nbsp;&middot;&nbsp; PUBLICIDAD DIGITAL &nbsp;&middot;&nbsp; INTELIGENCIA ARTIFICIAL &nbsp;&middot;&nbsp;
+        REDES SOCIALES &nbsp;&middot;&nbsp; VIDEO CON IA &nbsp;&middot;&nbsp; DISEÑO WEB &nbsp;&middot;&nbsp; AUTOMATIZACIÓN &nbsp;&middot;&nbsp; PUBLICIDAD DIGITAL &nbsp;&middot;&nbsp; INTELIGENCIA ARTIFICIAL &nbsp;&middot;&nbsp;
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ STATS ═══════════════ -->
+  <section id="results" class="section section-stats" data-animate="stagger-up">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-number" data-value="15">0</span>
+          <span class="stat-suffix">+</span>
+          <span class="stat-label">Negocios Transformados</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-value="24">0</span>
+          <span class="stat-suffix">/7</span>
+          <span class="stat-label">IA Trabajando por Ti</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-value="48">0</span>
+          <span class="stat-suffix">hrs</span>
+          <span class="stat-label">Resultados Visibles</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-value="100">0</span>
+          <span class="stat-suffix">%</span>
+          <span class="stat-label">Personalizado</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PROCESS ═══════════════ -->
+  <section id="process" class="section section-dark" data-animate="stagger-up">
+    <div class="container narrow">
+      <span class="label">El Proceso</span>
+      <h2 class="heading-lg">Cómo <span class="accent-text">Funciona</span></h2>
+      <div class="steps-list">
+        <div class="step">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <h4>Escríbenos por WhatsApp</h4>
+            <p>Cuéntanos sobre tu negocio, tus metas y qué servicios te interesan. Sin compromiso, sin presión.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <h4>Diseñamos Tu Plan</h4>
+            <p>Creamos una estrategia digital personalizada para tu negocio — redes sociales, web, anuncios y automatización.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <h4>Lanzamos Todo</h4>
+            <p>Construimos y lanzamos tus servicios: tu página web, redes sociales, campañas de anuncios y automatizaciones.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <h4>Tu Negocio Crece</h4>
+            <p>Observa cómo tu negocio crece mientras nosotros nos encargamos de toda la parte digital. Tú enfócate en lo que haces mejor.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PRICING ═══════════════ -->
+  <section class="section section-dark" data-animate="scale-up">
+    <div class="container narrow" style="text-align: center;">
+      <span class="label">Precio</span>
+      <h2 class="heading-lg">Un Solo Plan,<br><span class="accent-text">Todo Incluido</span></h2>
+      <div class="pricing-card">
+        <div class="pricing-price">$300</div>
+        <div class="pricing-period">por mes</div>
+        <p class="pricing-description">Todo lo que tu negocio necesita para crecer en el mundo digital</p>
+        <ul class="pricing-features">
+          <li>
+            <span class="pricing-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Manejo de redes sociales
+          </li>
+          <li>
+            <span class="pricing-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Edición de video con IA
+          </li>
+          <li>
+            <span class="pricing-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Diseño web profesional
+          </li>
+          <li>
+            <span class="pricing-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Publicidad digital
+          </li>
+          <li>
+            <span class="pricing-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Automatización inteligente
+          </li>
+          <li>
+            <span class="pricing-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Soporte continuo
+          </li>
+        </ul>
+        <a href="https://wa.me/14706875662?text=Hola,%20me%20interesa%20saber%20más%20sobre%20sus%20servicios" class="btn btn-primary btn-full" target="_blank">Comenzar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+  <section class="section section-light" data-animate="scale-up">
+    <div class="container narrow">
+      <span class="label">Testimonios</span>
+      <h2 class="heading-lg dark-heading">Lo Que Dicen <span class="accent-text">Nuestros Clientes</span></h2>
+      <div class="testimonials-list">
+        <blockquote class="testimonial">
+          <div class="testimonial-stars">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-quote">"Desde que Autoverse maneja mis redes sociales, mis seguidores se duplicaron y recibo clientes nuevos cada semana. Vale cada centavo."</p>
+          <cite class="testimonial-author">Dueño de Restaurante — Atlanta, GA</cite>
+        </blockquote>
+        <blockquote class="testimonial">
+          <div class="testimonial-stars">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-quote">"Me diseñaron mi página web y configuraron mis anuncios en Facebook. En la primera semana ya tenía citas nuevas llegando."</p>
+          <cite class="testimonial-author">Barbería — Lawrenceville, GA</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONTACT ═══════════════ -->
+  <section id="contact" class="section section-dark section-contact" data-animate="fade-up">
+    <div class="container narrow">
+      <span class="label">Comenzar</span>
+      <h2 class="heading-lg">¿Listo para <span class="accent-text">Automatizar?</span></h2>
+      <p class="body-text">Cuéntanos sobre tu negocio y te mostraremos exactamente cómo Autoverse puede ayudarte a crecer en el mundo digital.</p>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Tu Nombre" required>
+          <input type="email" name="email" placeholder="Correo Electrónico" required>
+        </div>
+        <div class="form-row">
+          <input type="tel" name="phone" placeholder="Teléfono">
+          <input type="text" name="city" placeholder="Ciudad / Zona">
+        </div>
+        <textarea name="message" placeholder="Cuéntanos sobre tu negocio y qué servicios te interesan..."></textarea>
+        <button type="submit" class="btn btn-primary btn-full">Enviar Mensaje</button>
+      </form>
+      <p class="form-status" id="formStatus"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">AUTOVERSE</span>
+          <p class="footer-tagline">Servicios Digitales con IA<br>para Tu Negocio</p>
+        </div>
+        <div class="footer-nav">
+          <a href="#tools">Servicios</a>
+          <a href="#process">Proceso</a>
+          <a href="#results">Resultados</a>
+          <a href="#contact">Contacto</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Autoverse. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating CTA -->
+  <a href="https://wa.me/14706875662?text=Hola,%20me%20interesa%20saber%20más%20sobre%20sus%20servicios" class="floating-cta" target="_blank" aria-label="WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
